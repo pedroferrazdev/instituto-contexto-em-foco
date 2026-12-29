@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Entre em contato com o Instituto Contexto em Foco para tirar dúvidas, conversar sobre parcerias e conhecer nossos serviços."
+    />
+    <meta name="theme-color" content="#eaf0ed" />
+    <title>Contato — Instituto Contexto em Foco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="contato.css" />
+    <script src="script.js" defer></script>
+    <script src="contato.js" defer></script>
+  </head>
+  <body class="contact-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Instituto Contexto em Foco — página inicial">
+        <span class="brand-mark" aria-hidden="true">cf</span>
+        <span class="brand-name">instituto<br />contexto em foco</span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <div class="nav-secondary">
+          <a href="index.html#sobre">Sobre</a>
+          <a href="index.html#servicos">Serviços</a>
+          <a href="index.html#metodo">Nosso método</a>
+          <a
+            class="nav-cta"
+            href="https://wa.me/5592991045290?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20servi%C3%A7os%20do%20ICF%20Comunica%C3%A7%C3%A3o%20Estrat%C3%A9gica%20e%20saber%20como%20voc%C3%AAs%20podem%20me%20ajudar%20a%20fortalecer%20meu%20posicionamento%20e%20minha%20presen%C3%A7a%20digital."
+            target="_blank"
+            rel="noopener noreferrer"
+          >Fale pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="nav-page-tabs" aria-label="Páginas do site">
+          <a class="page-tab" href="comunicacao-estrategica.html">Comunicação estratégica</a>
+          <a class="page-tab" href="formacoes-e-produtos.html">Formações e produtos</a>
+          <a class="page-tab" href="sobre-o-icf.html">Sobre o ICF</a>
+          <a class="page-tab" href="contato.html" aria-current="page">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="contact-hero section-shell">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> 01 / Contato</p>
+        <h1>Vamos conversar?</h1>
+        <p>
+          Entre em contato com o Instituto Contexto em Foco. Estamos à disposição para esclarecer
+          dúvidas, receber propostas e conversar sobre novas possibilidades.
+        </p>
+      </section>
+
+      <section class="contact-panel section-shell" aria-labelledby="contact-channels-title">
+        <div class="contact-panel-info">
+          <p class="eyebrow">02 / Canais de atendimento</p>
+          <h2 id="contact-channels-title">Fale com a nossa equipe</h2>
+          <p class="contact-panel-description">
+            WhatsApp e e-mail institucional para atendimento, dúvidas sobre formações e produtos,
+            suporte, parcerias e assuntos institucionais.
+          </p>
+
+          <div class="contact-channel-actions">
+            <a
+              class="contact-action contact-action-whatsapp"
+              href="https://wa.me/5592991045290?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20servi%C3%A7os%20do%20ICF%20Comunica%C3%A7%C3%A3o%20Estrat%C3%A9gica%20e%20saber%20como%20voc%C3%AAs%20podem%20me%20ajudar%20a%20fortalecer%20meu%20posicionamento%20e%20minha%20presen%C3%A7a%20digital."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Falar pelo WhatsApp <span aria-hidden="true">↗</span>
+            </a>
+            <button class="contact-action contact-action-email" type="button" disabled>
+              Enviar e-mail <span>Endereço em breve</span>
+            </button>
+          </div>
+
+          <div class="contact-socials">
+            <h3>Redes sociais</h3>
+            <p>Os perfis oficiais serão adicionados em breve.</p>
+            <ul aria-label="Redes sociais do Instituto Contexto em Foco">
+              <li>Instagram <span>Em breve</span></li>
+              <li>YouTube <span>Em breve</span></li>
+              <li>LinkedIn <span>Em breve</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-form-area">
+          <p class="eyebrow">03 / Formulário de contato</p>
+          <h2>Envie sua mensagem</h2>
+          <p class="form-availability" id="form-availability">
+            O formulário está em configuração. As mensagens ainda não são enviadas.
+          </p>
+
+          <form class="contact-form" data-contact-form aria-describedby="form-availability privacy-note">
+            <div class="contact-form-fields">
+              <label for="contact-name">
+                Nome
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="120"
+                  required
+                />
+              </label>
+              <label for="contact-email">
+                E-mail
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+              </label>
+              <label for="contact-phone">
+                Telefone <span class="optional-label">(opcional)</span>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="30"
+                />
+              </label>
+              <label for="contact-subject">
+                Assunto
+                <select id="contact-subject" name="subject" required>
+                  <option value="" selected disabled>Selecione um assunto</option>
+                  <option value="formacoes-produtos">Formações e produtos</option>
+                  <option value="suporte">Suporte</option>
+                  <option value="parcerias-propostas">Parcerias e propostas</option>
+                  <option value="imprensa-fornecedores">Imprensa e fornecedores</option>
+                  <option value="outros">Outros assuntos</option>
+                </select>
+              </label>
+              <label class="contact-message-field" for="contact-message">
+                Mensagem
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  maxlength="3000"
+                  required
+                ></textarea>
+              </label>
+            </div>
+            <button class="contact-submit" data-contact-submit type="button" disabled>
+              Enviar mensagem <span aria-hidden="true">↗</span>
+            </button>
+            <p class="contact-privacy">
+              Ao preencher os campos, você não envia seus dados: o formulário ainda não está conectado.
+              Consulte a <a href="#privacy-note">política de privacidade (em preparação)</a>.
+            </p>
+            <p class="privacy-note" id="privacy-note">
+              A política de privacidade será publicada antes da ativação do formulário. Até lá, esta
+              página não transmite nem armazena os dados preenchidos.
+            </p>
+            <p class="contact-form-status" data-contact-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="contact-agency section-shell">
+        <div>
+          <p class="eyebrow">04 / Comunicação estratégica</p>
+          <h2>Quer contratar os serviços da agência?</h2>
+          <p>
+            Converse com nossa equipe sobre seu projeto e conheça a solução mais adequada ao seu negócio.
+          </p>
+        </div>
+        <a
+          class="contact-diagnostic"
+          href="https://wa.me/5592991045290?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20os%20servi%C3%A7os%20do%20ICF%20Comunica%C3%A7%C3%A3o%20Estrat%C3%A9gica%20e%20saber%20como%20voc%C3%AAs%20podem%20me%20ajudar%20a%20fortalecer%20meu%20posicionamento%20e%20minha%20presen%C3%A7a%20digital."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Solicitar diagnóstico <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <a class="brand footer-brand" href="index.html" aria-label="Instituto Contexto em Foco — página inicial">
+        <span class="brand-mark" aria-hidden="true">cf</span>
+        <span class="brand-name">instituto<br />contexto em foco</span>
+      </a>
+      <p>Marketing com intenção. Crescimento com contexto.</p>
+      <span class="copyright">© <span id="current-year"></span> Instituto Contexto em Foco</span>
+    </footer>
+  </body>
+</html>
