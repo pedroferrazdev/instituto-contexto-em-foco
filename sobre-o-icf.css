@@ -177,13 +177,8 @@
   font-weight: 700;
 }
 
-.about-offer-link span,
-.about-button span {
-  transition: transform 180ms ease;
-}
-
-.about-offer-link:hover span,
-.about-button:hover span {
+.about-offer-link:hover .icon-arrow,
+.about-button:hover .icon-arrow {
   transform: translate(2px, -2px);
 }
 
@@ -465,8 +460,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .about-offer,
-  .about-offer-link span,
-  .about-button span {
+  .about-offer-link .icon-arrow,
+  .about-button .icon-arrow {
     transition: none;
   }
 }
