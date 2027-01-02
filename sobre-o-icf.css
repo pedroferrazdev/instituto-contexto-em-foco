@@ -11,89 +11,39 @@
 
 .about-hero {
   display: grid;
-  min-height: 430px;
-  grid-template-columns: 1fr 0.65fr;
+  min-height: 500px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 8%;
-  padding: 58px 64px;
+  padding-block: 78px;
+  padding-inline: clamp(28px, 4vw, 48px);
   background: #eaf0ed;
 }
 
 .about-hero-copy {
-  max-width: 700px;
+  max-width: 840px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .about-hero-copy h1 {
   margin-bottom: 20px;
-  font-size: clamp(44px, 5.2vw, 68px);
+  font-size: clamp(44px, 5.2vw, 66px);
   font-weight: 500;
   line-height: 1.08;
 }
 
-.about-hero-copy > p:last-child {
-  max-width: 610px;
-  margin: 0;
+.about-hero-copy > p {
+  max-width: 650px;
+  margin: 0 auto;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.8;
 }
 
-.about-hero-mark {
-  position: relative;
-  display: grid;
-  min-height: 280px;
-  place-items: center;
-  overflow: hidden;
-  color: var(--green);
-}
-
-.about-hero-mark::before,
-.about-hero-mark::after {
-  position: absolute;
-  width: 215px;
-  height: 215px;
-  border: 1px solid rgba(49, 75, 56, 0.22);
-  border-radius: 50%;
-  content: "";
-}
-
-.about-hero-mark::after {
-  width: 165px;
-  height: 165px;
-  border-color: rgba(49, 75, 56, 0.35);
-}
-
-.about-hero-mark span {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 72px;
-  height: 72px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--paper);
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.about-hero-mark i {
-  position: absolute;
-  width: 230px;
-  height: 112px;
-  border: 1px solid rgba(49, 75, 56, 0.28);
-  border-radius: 50%;
-  transform: rotate(38deg);
-}
-
-.about-hero-mark i:last-child {
-  transform: rotate(-38deg);
-}
-
 .about-work {
-  padding-block: 78px 84px;
+  padding-block: 68px 74px;
+  padding-inline: clamp(28px, 4vw, 48px);
+  background: var(--paper);
 }
 
 .about-section-heading {
@@ -102,11 +52,6 @@
   align-items: end;
   gap: 16px 38px;
   margin-bottom: 32px;
-}
-
-.about-section-heading .eyebrow {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
 }
 
 .about-section-heading h2 {
@@ -145,16 +90,8 @@
   background: #f5f5f1;
 }
 
-.offer-index {
-  color: #788663;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
 .about-offer h3 {
-  margin: 22px 0 9px;
+  margin: 0 0 9px;
   font-size: 24px;
   font-weight: 500;
 }
@@ -183,7 +120,7 @@
 }
 
 .principles {
-  padding: 64px;
+  padding: 56px;
   background: #173f3c;
   color: #fff;
 }
@@ -191,10 +128,6 @@
 .principles-heading {
   max-width: 850px;
   margin-bottom: 38px;
-}
-
-.principles-heading .eyebrow {
-  color: #d5e0dc;
 }
 
 .principles-heading h2 {
@@ -207,39 +140,74 @@
 .principles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  gap: 16px;
 }
 
 .principle-card {
-  min-height: 185px;
-  padding: 22px 24px 12px 0;
+  padding: 28px 26px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
 }
 
-.principle-card + .principle-card {
-  padding-left: 24px;
-  border-left: 1px solid rgba(255, 255, 255, 0.24);
+/* Mantém a entrada em sequência (script.js) junto com o efeito de hover */
+.has-scroll-reveal .principle-card.scroll-reveal {
+  transition:
+    opacity 600ms ease var(--reveal-delay, 0ms),
+    translate 600ms cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
-.principle-card > span {
-  color: #d28368;
-  font-size: 10px;
-  font-weight: 700;
+.principle-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(211, 221, 200, 0.16);
+  color: var(--green-light);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.principle-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
 }
 
 .principle-card h3 {
-  margin: 18px 0 9px;
+  margin: 0 0 10px;
   color: #fff;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.25;
 }
 
 .principle-card p {
-  max-width: 270px;
   margin: 0;
   color: #d5e0dc;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
+}
+
+@media (hover: hover) {
+  .principle-card:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-4px);
+  }
+
+  .principle-card:hover .principle-icon {
+    background: var(--green-light);
+    color: #173f3c;
+  }
 }
 
 .about-cta {
@@ -247,13 +215,9 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 36px;
-  margin-block: 74px;
-  padding: 44px;
-  background: #fafaf8;
-}
-
-.about-cta .eyebrow {
-  margin-bottom: 14px;
+  margin-block: 64px;
+  padding: 38px;
+  background: #eaf0ed;
 }
 
 .about-cta h2 {
@@ -317,13 +281,6 @@
 }
 
 @media (max-width: 900px) {
-  .about-hero {
-    min-height: 390px;
-    grid-template-columns: 1fr 0.55fr;
-    gap: 4%;
-    padding: 42px;
-  }
-
   .about-section-heading {
     grid-template-columns: 1fr 0.8fr;
     gap: 16px 24px;
@@ -346,40 +303,19 @@
 @media (max-width: 650px) {
   .about-hero {
     min-height: 0;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 40px 22px 28px;
+    padding-block: 58px 50px;
   }
 
   .about-hero-copy h1 {
-    font-size: clamp(40px, 11vw, 54px);
+    font-size: clamp(40px, 11vw, 56px);
   }
 
-  .about-hero-copy > p:last-child {
-    font-size: 13px;
-  }
-
-  .about-hero-mark {
-    min-height: 190px;
-  }
-
-  .about-hero-mark::before {
-    width: 175px;
-    height: 175px;
-  }
-
-  .about-hero-mark::after {
-    width: 135px;
-    height: 135px;
-  }
-
-  .about-hero-mark i {
-    width: 190px;
-    height: 92px;
+  .about-hero-copy > p {
+    font-size: 15px;
   }
 
   .about-work {
-    padding-block: 58px 64px;
+    padding-block: 52px 58px;
   }
 
   .about-section-heading {
@@ -411,7 +347,7 @@
   }
 
   .principles {
-    padding: 34px 22px;
+    padding: 30px 26px;
   }
 
   .principles-heading {
@@ -419,34 +355,43 @@
   }
 
   .principles-heading h2 {
-    font-size: 36px;
+    font-size: clamp(27px, 8.5vw, 36px);
   }
 
   .principles-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .principle-card,
-  .principle-card + .principle-card {
-    min-height: 0;
-    padding: 18px 0;
-    border-left: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  .principle-card {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 16px;
+    padding: 20px 18px;
   }
 
-  .principle-card:last-child {
-    border-bottom: 0;
+  .principle-icon {
+    width: 46px;
+    height: 46px;
+    grid-row: span 2;
+    align-self: center;
+    margin: 0;
   }
 
   .principle-card h3 {
-    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+
+  .principle-card p {
+    grid-column: 2;
   }
 
   .about-cta {
     grid-template-columns: 1fr;
     gap: 24px;
-    margin-block: 54px;
-    padding: 28px 22px;
+    margin-block: 46px;
+    padding: 24px 26px;
   }
 
   .about-cta h2 {
@@ -458,7 +403,29 @@
   }
 }
 
+@media (max-width: 350px) {
+  .about-hero {
+    padding-inline: 24px;
+  }
+
+  .about-hero-copy h1 {
+    font-size: 30px;
+  }
+
+  .principles {
+    padding-inline: 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .principle-card {
+    transition: none;
+  }
+
+  .principle-card:hover {
+    transform: none;
+  }
+
   .about-offer,
   .about-offer-link .icon-arrow,
   .about-button .icon-arrow {
