@@ -1,0 +1,37 @@
+# Seguranca do site - Instituto Contexto em Foco (Hostinger / Apache / LiteSpeed)
+
+# Nao listar o conteudo das pastas
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Bloqueia arquivos ocultos (.git, .env, .htaccess), exceto .well-known (usado pelo SSL)
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+  # Bloqueia arquivos que nao fazem parte do site publico
+  RewriteRule \.(md|bak|log|sql|ini|sh|ps1|py)$ - [F,L,NC]
+
+  # Forca HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Impede que o site seja exibido dentro de outro (clickjacking)
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+
+  # O navegador respeita o tipo declarado de cada arquivo
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Sites externos recebem apenas o dominio de origem
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Desliga recursos que o site nao usa
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # Depois da primeira visita, o navegador so usa HTTPS (30 dias)
+  Header always set Strict-Transport-Security "max-age=2592000"
+</IfModule>
